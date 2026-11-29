@@ -3,7 +3,7 @@
 <%
 User user=(User)session.getAttribute("user"); if(user==null){response.sendRedirect("login.jsp");return;}
 List<?> tx=new TransactionDAO().findAll(user.getId()); List<?> budgets=new BudgetDAO().findAll(user.getId()); List<?> goals=new GoalDAO().findAll(user.getId());
-double total=0; for(Object o:tx) total+=((com.finance.model.Transaction)o).getAmount();
+java.math.BigDecimal total=java.math.BigDecimal.ZERO; for(Object o:tx) total=total.add(((com.finance.model.Transaction)o).getAmount());
 %>
 <!DOCTYPE html><html><head><title>Dashboard | Finora</title><link rel="stylesheet" href="css/style.css"></head><body>
 <div class="layout">
@@ -14,7 +14,7 @@ double total=0; for(Object o:tx) total+=((com.finance.model.Transaction)o).getAm
     <a href="transactions.jsp">↕ Transactions</a>
     <a href="budgets.jsp">▣ Budgets</a>
     <a href="goals.jsp">◎ Financial Goals</a>
-    <a href="logout">⇥ Logout</a>
+    <form action="logout" method="post"><input type="hidden" name="csrfToken" value="<%=session.getAttribute("csrfToken")%>"><button class="nav-button" type="submit">⇥ Logout</button></form>
   </div>
 </div>
 
