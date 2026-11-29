@@ -13,7 +13,8 @@ public class LoginServlet extends HttpServlet {
         try{
             User u=new UserDAO().login(req.getParameter("email"),req.getParameter("password"));
             if(u==null){req.setAttribute("error","Invalid email or password.");req.getRequestDispatcher("login.jsp").forward(req,resp);return;}
-            req.getSession().setAttribute("user",u);
+            HttpSession old=req.getSession(false); if(old!=null) old.invalidate();
+            HttpSession session=req.getSession(true); req.changeSessionId(); session.setAttribute("user",u);
             resp.sendRedirect(u.getRole().equals("ADMIN")?"admin.jsp":"dashboard.jsp");
         }catch(Exception e){throw new ServletException(e);}
     }

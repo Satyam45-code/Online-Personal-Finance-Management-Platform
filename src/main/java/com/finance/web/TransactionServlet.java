@@ -13,15 +13,12 @@ public class TransactionServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req,HttpServletResponse resp)throws IOException{
         try{
             User u=(User)req.getSession().getAttribute("user");
+            if("delete".equals(req.getParameter("action"))){new TransactionDAO().delete(u.getId(),Integer.parseInt(req.getParameter("id")));resp.sendRedirect("transactions.jsp?msg=Expense+deleted");return;}
             Transaction t=new Transaction(0,u.getId(),req.getParameter("category"),
-                    Double.parseDouble(req.getParameter("amount")),
+                    new java.math.BigDecimal(req.getParameter("amount")),
                     LocalDate.parse(req.getParameter("date")),req.getParameter("description"));
             new FinanceService().addTransaction(t);
             resp.sendRedirect("transactions.jsp?msg=Expense+added+successfully");
         }catch(Exception e){resp.sendRedirect("transactions.jsp?error="+java.net.URLEncoder.encode(e.getMessage(),"UTF-8"));}
-    }
-    protected void doGet(HttpServletRequest req,HttpServletResponse resp)throws IOException{
-        try{new TransactionDAO().delete(Integer.parseInt(req.getParameter("id")));resp.sendRedirect("transactions.jsp?msg=Expense+deleted");}
-        catch(Exception e){resp.sendRedirect("transactions.jsp?error=Delete+failed");}
     }
 }

@@ -9,7 +9,7 @@
     <a href="transactions.jsp">↕ Transactions</a>
     <a href="budgets.jsp">▣ Budgets</a>
     <a href="goals.jsp">◎ Financial Goals</a>
-    <a href="logout">⇥ Logout</a>
+    <form action="logout" method="post"><input type="hidden" name="csrfToken" value="<%=session.getAttribute("csrfToken")%>"><button class="nav-button" type="submit">⇥ Logout</button></form>
   </div>
 </div>
 
@@ -19,9 +19,9 @@
 <%if(request.getParameter("error")!=null){%><div class="alert error"><%=request.getParameter("error")%></div><%}%>
 <div class="two">
 <div class="card"><h2>Expense history</h2><table><tr><th>Category</th><th>Amount</th><th>Date</th><th>Description</th><th></th></tr>
-<%for(Transaction t:list){%><tr><td><span class="tag"><%=t.getCategory()%></span></td><td>₹ <%=String.format("%,.2f",t.getAmount())%></td><td><%=t.getDate()%></td><td><%=t.getDescription()==null?"":t.getDescription()%></td><td><a class="btn danger" href="transaction?id=<%=t.getId()%>">Delete</a></td></tr><%}%>
+<%for(Transaction t:list){%><tr><td><span class="tag"><%=t.getCategory()%></span></td><td>₹ <%=String.format("%,.2f",t.getAmount())%></td><td><%=t.getDate()%></td><td><%=t.getDescription()==null?"":t.getDescription()%></td><td><form action="transaction" method="post"><input type="hidden" name="csrfToken" value="<%=session.getAttribute("csrfToken")%>"><input type="hidden" name="id" value="<%=t.getId()%>"><button class="btn danger" name="action" value="delete">Delete</button></form></td></tr><%}%>
 </table></div>
-<div class="card" id="add"><h2>Add expense</h2><form action="transaction" method="post">
+<div class="card" id="add"><h2>Add expense</h2><form action="transaction" method="post"><input type="hidden" name="csrfToken" value="<%=session.getAttribute("csrfToken")%>">
 <input name="amount" type="number" step="0.01" placeholder="Amount (₹)" required>
 <select name="category"><option>Food</option><option>Travel</option><option>Shopping</option><option>Education</option><option>Bills</option><option>Health</option><option>Other</option></select>
 <input name="date" type="date" required>

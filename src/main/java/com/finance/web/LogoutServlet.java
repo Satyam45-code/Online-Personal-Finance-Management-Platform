@@ -6,7 +6,7 @@ import java.io.IOException;
 
 @WebServlet("/logout")
 public class LogoutServlet extends HttpServlet {
-    protected void doGet(HttpServletRequest req,HttpServletResponse resp)throws IOException{
+    protected void doPost(HttpServletRequest req,HttpServletResponse resp)throws IOException{
         req.getSession().invalidate();
         resp.sendRedirect("login.jsp");
     }

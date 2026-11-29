@@ -1,13 +1,17 @@
 package com.finance.service;
 
-public class BalanceManager {
-    private double balance;
+import java.math.BigDecimal;
+import java.util.Objects;
 
-    public synchronized void updateBalance(double amount) {
-        balance += amount;
+/** Thread-safe exact decimal accumulator for financial balances. */
+public class BalanceManager {
+    private BigDecimal balance = BigDecimal.ZERO;
+
+    public synchronized void updateBalance(BigDecimal amount) {
+        balance = balance.add(Objects.requireNonNull(amount, "amount"));
     }
 
-    public synchronized double getBalance() {
+    public synchronized BigDecimal getBalance() {
         return balance;
     }
 }
