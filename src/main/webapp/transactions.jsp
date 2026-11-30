@@ -15,11 +15,11 @@
 
 <div class="main">
 <div class="topbar"><div><h1>Transactions</h1><div class="muted">Your personal expense history.</div></div><a class="btn" href="#add">+ Add expense</a></div>
-<%if(request.getParameter("msg")!=null){%><div class="alert"><%=request.getParameter("msg")%></div><%}%>
-<%if(request.getParameter("error")!=null){%><div class="alert error"><%=request.getParameter("error")%></div><%}%>
+<%if(request.getParameter("msg")!=null){%><div class="alert"><%=com.finance.security.HtmlUtil.escape(request.getParameter("msg"))%></div><%}%>
+<%if(request.getParameter("error")!=null){%><div class="alert error"><%=com.finance.security.HtmlUtil.escape(request.getParameter("error"))%></div><%}%>
 <div class="two">
 <div class="card"><h2>Expense history</h2><table><tr><th>Category</th><th>Amount</th><th>Date</th><th>Description</th><th></th></tr>
-<%for(Transaction t:list){%><tr><td><span class="tag"><%=t.getCategory()%></span></td><td>₹ <%=String.format("%,.2f",t.getAmount())%></td><td><%=t.getDate()%></td><td><%=t.getDescription()==null?"":t.getDescription()%></td><td><form action="transaction" method="post"><input type="hidden" name="csrfToken" value="<%=session.getAttribute("csrfToken")%>"><input type="hidden" name="id" value="<%=t.getId()%>"><button class="btn danger" name="action" value="delete">Delete</button></form></td></tr><%}%>
+<%for(Transaction t:list){%><tr><td><span class="tag"><%=com.finance.security.HtmlUtil.escape(t.getCategory())%></span></td><td>₹ <%=String.format("%,.2f",t.getAmount())%></td><td><%=t.getDate()%></td><td><%=com.finance.security.HtmlUtil.escape(t.getDescription())%></td><td><form action="transaction" method="post"><input type="hidden" name="csrfToken" value="<%=session.getAttribute("csrfToken")%>"><input type="hidden" name="id" value="<%=t.getId()%>"><button class="btn danger" name="action" value="delete">Delete</button></form></td></tr><%}%>
 </table></div>
 <div class="card" id="add"><h2>Add expense</h2><form action="transaction" method="post"><input type="hidden" name="csrfToken" value="<%=session.getAttribute("csrfToken")%>">
 <input name="amount" type="number" step="0.01" placeholder="Amount (₹)" required>

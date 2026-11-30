@@ -19,7 +19,7 @@ java.math.BigDecimal total=java.math.BigDecimal.ZERO; for(Object o:tx) total=tot
 </div>
 
 <div class="main">
-<div class="topbar"><div><h1>Good to see you, <%=user.getName()%> 👋</h1><div class="muted">Here’s your financial snapshot.</div></div><div class="userpill"><%=user.getRole()%></div></div>
+<div class="topbar"><div><h1>Good to see you, <%=com.finance.security.HtmlUtil.escape(user.getName())%> 👋</h1><div class="muted">Here’s your financial snapshot.</div></div><div class="userpill"><%=com.finance.security.HtmlUtil.escape(user.getRole())%></div></div>
 <div class="hero"><div class="label" style="color:#e5e8ff">TOTAL TRACKED EXPENSES</div><div class="stat">₹ <%=String.format("%,.2f",total)%></div><div style="margin-top:8px;opacity:.85">Keep every rupee visible.</div></div>
 <div class="grid">
 <div class="card"><div class="icon">↕</div><div class="stat"><%=tx.size()%></div><div class="label">Transactions</div></div>

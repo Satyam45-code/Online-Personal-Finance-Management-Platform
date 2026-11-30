@@ -36,13 +36,14 @@ src/test/java/  Automated unit tests
 
 ## Features
 
-- Login with BCrypt password verification and role based admin access.
-- Session ID rotation after login and HTTP only session cookie handling.
+- Self-service USER registration and login with BCrypt password verification and role-based admin access. Public registration cannot assign ADMIN privileges.
+- Session ID rotation after login, 20-minute inactivity timeout, and HTTP-only session cookies.
 - CSRF tokens for form posts; deletion and logout use POST requests.
-- User scoped transaction, budget, and goal deletion.
+- User-scoped transaction, budget, and goal deletion; admin-only user management.
 - Expense, budget, and goal amounts stored and calculated with `BigDecimal` and MySQL `DECIMAL(12,2)`.
-- Dashboard, responsive navigation, transaction history, budgets, and savings goals.
-- DAO based MySQL connectivity using prepared statements.
+- Dashboard, responsive navigation, transaction history, budgets, and savings goals. Budget setup is implemented; actual spend-vs-budget calculation is not yet implemented.
+- DAO-based MySQL connectivity using prepared statements and environment-based credentials.
+- Escaped user-controlled text in the main JSP views to reduce reflected/stored HTML injection risk.
 
 ## Requirements
 
@@ -75,19 +76,21 @@ src/test/java/  Automated unit tests
    export DB_PASSWORD='your_mysql_password'
    ```
 
-3. Build and run the automated tests:
+3. Set `DB_USER` and `DB_PASSWORD` in the environment used by Tomcat. The application intentionally fails with a clear database-configuration error if either is missing.
+
+4. Build and run the automated tests:
 
    ```sh
    mvn clean test
    ```
 
-4. Create the deployable WAR:
+5. Create the deployable WAR:
 
    ```sh
    mvn package
    ```
 
-5. Copy `target/PersonalFinanceManagement.war` into Tomcat's `webapps` folder, start Tomcat, and open:
+6. Copy `target/PersonalFinanceManagement.war` into Tomcat's `webapps` folder, start Tomcat, and open:
    `http://localhost:8080/PersonalFinanceManagement/`
 
 ### Local demo accounts
@@ -101,7 +104,7 @@ These shared demo credentials are for a local classroom demonstration only. Chan
 
 ### Existing local database
 
-The SQL script updates the original sample accounts if their old demo passwords are still present. It does not convert other plaintext passwords automatically. For an old development database, recreate it from the SQL script or reset each affected user's password through a trusted password reset process before using the updated application.
+For an existing local database, back it up first and follow [`docs/EXISTING_DATABASE_MIGRATION.md`](docs/EXISTING_DATABASE_MIGRATION.md). The SQL script does not drop tables or delete finance records. It updates only the two original sample-account passwords when their stored values are still the original demo values. Other legacy accounts are upgraded to BCrypt after a successful login if their old password meets the current 8-character / 72-byte policy; shorter legacy passwords need a trusted password reset.
 
 ## Database design
 
@@ -118,11 +121,11 @@ All persisted currency amounts use MySQL `DECIMAL(12,2)`. Application money valu
 
 ## Automated tests
 
-Run `mvn test`. Current unit tests cover password hashing and verification, short password rejection, exact decimal values, invalid transaction amounts, goal progress, and goal amount validation. Database integration tests require a configured MySQL instance and are not included yet.
+Run `mvn test`. Current unit tests cover password hashing and verification, short and overlong password rejection, HTML escaping, exact decimal values, invalid transaction amounts, excess decimal places, DECIMAL capacity, goal progress, and goal amount validation. Database integration tests require a configured MySQL instance and are not included yet.
 
 ## Review 2 submission checklist
 
-See [`docs/REVIEW2_CHECKLIST.md`](docs/REVIEW2_CHECKLIST.md) for the complete rubric checklist and remaining presentation/submission steps.
+See [`docs/REVIEW2_CHECKLIST.md`](docs/REVIEW2_CHECKLIST.md) for the rubric checklist, and [`docs/DATABASE_DESIGN.md`](docs/DATABASE_DESIGN.md) for the ER diagram and relationship notes. For the existing database migration and backup procedure, see [`docs/EXISTING_DATABASE_MIGRATION.md`](docs/EXISTING_DATABASE_MIGRATION.md). To update the existing public GitHub repository without creating a new one, follow [`docs/GITHUB_UPDATE_STEPS.md`](docs/GITHUB_UPDATE_STEPS.md).
 
 ## Current limits
 
@@ -130,7 +133,7 @@ See [`docs/REVIEW2_CHECKLIST.md`](docs/REVIEW2_CHECKLIST.md) for the complete ru
 - The application tracks expenses and goals but is not connected to banks.
 - HTTPS must be configured by the Tomcat deployment environment before exposing it beyond a local classroom network.
 - The original settings tables are scaffolding; they do not enable data encryption or notification delivery.
-- User-facing JSP templates should be reviewed for context-aware HTML escaping before production use.
+- HTML escaping is applied to the main user-controlled text outputs; complete production hardening should also include a dedicated template escaping review, Content Security Policy, HTTPS, and integration tests.
 
 ## Repository
 

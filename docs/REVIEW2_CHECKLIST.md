@@ -5,13 +5,18 @@
 ### Code quality and testing — 10 marks
 - [x] Servlet/JSP project has a modular package structure (web, service, DAO, model, security).
 - [x] MySQL schema and JDBC connectivity are documented.
-- [x] Passwords are BCrypt hashed; raw passwords are not returned in mapped user objects.
+- [x] New account passwords are BCrypt hashed; raw passwords are not returned in mapped user objects. Eligible legacy plaintext passwords are upgraded after successful login.
+- [x] Public self-registration creates USER accounts only; admin role assignment remains admin-only.
 - [x] Session authentication and admin role authorization are enforced by a servlet filter.
 - [x] CSRF token checks cover POST requests; state changes and logout use POST.
 - [x] Transaction, budget, and goal deletion is scoped to the signed in user.
 - [x] Financial amounts use Java `BigDecimal` and MySQL `DECIMAL(12,2)`.
 - [x] Automated unit tests cover password handling, financial validation, and the SQL demo hash.
 - [x] Setup and run instructions are in the README.
+- [x] Database credentials are read from environment variables, not hardcoded.
+- [x] Main JSP views escape user-controlled text before rendering.
+- [x] Run `mvn clean test package` locally on 2026-11-30: 22 tests passed; 0 failures, errors, or skips; WAR package build succeeded.
+- [ ] Back up the existing MySQL database, apply the non-destructive SQL update, and confirm old financial records remain visible.
 - [ ] Demo the packaged WAR on the review computer with the database configured.
 - [ ] Capture final screenshots from the running application and place them in the presentation.
 
@@ -33,5 +38,6 @@ This project is a Java web application, not a desktop GUI project. If the review
 
 - [x] Public repository link: https://github.com/Satyam45-code/Online-Personal-Finance-Management-Platform
 - [x] README with requirements, setup, test and run steps.
-- [ ] Upload the presentation file through the provided submission form.
+- [ ] Upload the presentation through the provided submission form after adding real app screenshots and team contributions. A six-slide draft is prepared in the Review 2 presentation.
 - [ ] Confirm the uploaded file opens and the repository URL is correct.
+
