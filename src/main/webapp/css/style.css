@@ -20,3 +20,9 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 10p
 .hero{background:linear-gradient(135deg,#5966f2,#7d55e8);color:white;border-radius:20px;padding:26px;margin-bottom:20px}.hero .stat{font-size:34px}
 @media(max-width:950px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px)}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
 @media(max-width:650px){.sidebar{position:static;width:100%;height:auto}.layout{display:block}.main{margin:0;width:100%;padding:18px}.grid,.row{grid-template-columns:1fr}.topbar{align-items:flex-start;gap:10px;flex-direction:column}}
+
+.nav-button,.link-button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:13px 15px;text-align:left;width:100%}.nav-button{color:#aebbd0;font-weight:600}.nav-button:hover{color:white}.link-button{color:#5966f2;padding:4px}
+
+.loginbox a{color:#5966f2;font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid #9aa4ff;outline-offset:2px}
+@media(max-width:650px){table{display:block;overflow-x:auto;white-space:nowrap}.card{padding:17px}.loginbox{padding:26px}}

@@ -6,3 +6,6 @@ target/
 *.iml
 
 .vscode/
+# Local credentials and runtime output
+.env
+*.log
