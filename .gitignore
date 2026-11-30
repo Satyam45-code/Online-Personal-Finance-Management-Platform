@@ -9,3 +9,6 @@ target/
 # Local credentials and runtime output
 .env
 *.log
+
+# Local README backup
+README.md.backup
