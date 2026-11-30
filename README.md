@@ -53,6 +53,7 @@ PersonalFinanceManagement/
 |-- pom.xml
 |-- README.md
 |-- .env.example
+```
 
 ## Database
 
@@ -79,6 +80,8 @@ Create the database and import the SQL file:
 CREATE DATABASE personal_finance;
 USE personal_finance;
 SOURCE sql/personal_finance.sql;
+```
+
 ## Email configuration
 
 The password-reset feature uses email OTP.
