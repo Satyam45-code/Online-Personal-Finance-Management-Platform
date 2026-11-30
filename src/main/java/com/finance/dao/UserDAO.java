@@ -1,48 +1,86 @@
 package com.finance.dao;
 
-import com.finance.model.User;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.finance.model.User;
+import com.finance.security.PasswordUtil;
+
 public class UserDAO {
     public User login(String email, String password) throws SQLException {
-        String sql="SELECT * FROM users WHERE email=? AND password=? AND status='ACTIVE'";
-        try(Connection c=DatabaseConnection.getConnection();
-            PreparedStatement p=c.prepareStatement(sql)){
-            p.setString(1,email); p.setString(2,password);
-            ResultSet r=p.executeQuery();
-            if(r.next()) return map(r);
+        String sql = "SELECT * FROM users WHERE email=? AND status='ACTIVE'";
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement p = c.prepareStatement(sql)) {
+            p.setString(1, email == null ? "" : email.trim().toLowerCase());
+            try (ResultSet r = p.executeQuery()) {
+                if (r.next()) {
+                    String storedPassword = r.getString("password");
+                    if (PasswordUtil.matches(password, storedPassword)) {
+                        return map(r);
+                    }
+
+                    // One-time compatibility path for existing users from the old plaintext schema.
+                    // A successful legacy login upgrades that row to BCrypt without touching finance data.
+                    if (PasswordUtil.matchesLegacyPlaintext(password, storedPassword)) {
+                        try {
+                            String upgradedHash = PasswordUtil.hash(password);
+                            try (PreparedStatement update = c.prepareStatement(
+                                    "UPDATE users SET password=? WHERE id=? AND password=?")) {
+                                update.setString(1, upgradedHash);
+                                update.setInt(2, r.getInt("id"));
+                                update.setString(3, storedPassword);
+                                update.executeUpdate();
+                            }
+                            return map(r);
+                        } catch (IllegalArgumentException weakLegacyPassword) {
+                            // Legacy passwords shorter than the current 8-character policy require reset.
+                            return null;
+                        }
+                    }
+                }
+            }
         }
         return null;
     }
 
     public List<User> findAll() throws SQLException {
-        List<User> list=new ArrayList<>();
-        try(Connection c=DatabaseConnection.getConnection();
-            PreparedStatement p=c.prepareStatement("SELECT * FROM users ORDER BY id DESC");
-            ResultSet r=p.executeQuery()){
-            while(r.next()) list.add(map(r));
+        List<User> list = new ArrayList<>();
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement p = c.prepareStatement("SELECT * FROM users ORDER BY id DESC");
+             ResultSet r = p.executeQuery()) {
+            while (r.next()) list.add(map(r));
         }
         return list;
     }
 
+    /** Creates a user with a BCrypt hash; callers must assign roles safely. */
     public void save(User u) throws SQLException {
-        String sql="INSERT INTO users(name,email,password,role,status) VALUES(?,?,?,?,?)";
-        try(Connection c=DatabaseConnection.getConnection(); PreparedStatement p=c.prepareStatement(sql)){
-            p.setString(1,u.getName());p.setString(2,u.getEmail());p.setString(3,u.getPassword());
-            p.setString(4,u.getRole());p.setString(5,u.getStatus());p.executeUpdate();
+        String sql = "INSERT INTO users(name,email,password,role,status) VALUES(?,?,?,?,?)";
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement p = c.prepareStatement(sql)) {
+            p.setString(1, u.getName().trim());
+            p.setString(2, u.getEmail().trim().toLowerCase());
+            p.setString(3, PasswordUtil.hash(u.getPassword()));
+            p.setString(4, u.getRole());
+            p.setString(5, u.getStatus());
+            p.executeUpdate();
         }
     }
 
     public void delete(int id) throws SQLException {
-        try(Connection c=DatabaseConnection.getConnection(); PreparedStatement p=c.prepareStatement("DELETE FROM users WHERE id=?")){
-            p.setInt(1,id);p.executeUpdate();
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement p = c.prepareStatement("DELETE FROM users WHERE id=?")) {
+            p.setInt(1, id);
+            p.executeUpdate();
         }
     }
 
-    private User map(ResultSet r)throws SQLException{
-        return new User(r.getInt("id"),r.getString("name"),r.getString("email"),
-                r.getString("password"),r.getString("role"),r.getString("status"));
+    private User map(ResultSet r) throws SQLException {
+        return new User(r.getInt("id"), r.getString("name"), r.getString("email"),
+                "", r.getString("role"), r.getString("status"));
     }
 }
