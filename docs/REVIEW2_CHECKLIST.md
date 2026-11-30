@@ -1,8 +1,8 @@
-﻿# Review 2 readiness checklist
+# Review 2 readiness checklist
 
 ## Java web project rubric
 
-### Code quality and testing ΓÇö 10 marks
+### Code quality and testing - 10 marks
 - [x] Servlet/JSP project has a modular package structure (web, service, DAO, model, security).
 - [x] MySQL schema and JDBC connectivity are documented.
 - [x] New account passwords are BCrypt hashed; raw passwords are not returned in mapped user objects. Eligible legacy plaintext passwords are upgraded after successful login.
@@ -20,12 +20,12 @@
 - [ ] Demo the packaged WAR on the review computer with the database configured.
 - [ ] Capture final screenshots from the running application and place them in the presentation.
 
-### Teamwork and collaboration ΓÇö 5 marks
+### Teamwork and collaboration - 5 marks
 - [ ] Add all team member names and each member's contribution to the presentation.
 - [ ] Ensure each team member can explain one project area (database, servlet/service flow, security, or UI).
 - [ ] Verify the GitHub repository is public and current before submission.
 
-### Innovation / extra effort ΓÇö 2 marks
+### Innovation / extra effort - 2 marks
 - [x] Dashboard, expense categories, budgets, and financial goal progress are included.
 - [x] Added security controls and precise currency calculations beyond the initial feature set.
 - [ ] Prepare a short live walkthrough of adding an expense and setting a savings goal.
