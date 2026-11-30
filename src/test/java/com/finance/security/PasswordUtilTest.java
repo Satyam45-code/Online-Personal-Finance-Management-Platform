@@ -23,7 +23,7 @@ class PasswordUtilTest {
 
     @Test
     void rejectsPasswordsLongerThanBcryptByteLimit() {
-        assertThrows(IllegalArgumentException.class, () -> PasswordUtil.hash("é".repeat(40)));
+        assertThrows(IllegalArgumentException.class, () -> PasswordUtil.hash("├⌐".repeat(40)));
     }
 
     @Test

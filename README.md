@@ -1,4 +1,4 @@
-# Finora — Personal Finance Management Platform
+﻿# Finora â€” Personal Finance Management Platform
 
 A Java 17 web application for recording expenses, setting budgets, and tracking savings goals. The project uses Jakarta Servlets/JSP, JDBC, MySQL, Maven, and Apache Tomcat 10.1+.
 
@@ -93,14 +93,14 @@ src/test/java/  Automated unit tests
 6. Copy `target/PersonalFinanceManagement.war` into Tomcat's `webapps` folder, start Tomcat, and open:
    `http://localhost:8080/PersonalFinanceManagement/`
 
-   ### Email configuration (Forgot Password)
+ ### Email configuration (Forgot Password)
 
 The Forgot Password feature sends a one-time password (OTP) through Gmail SMTP.
 
 Configure these environment variables in the environment used by Tomcat:
 
-- `FINORA_MAIL_USERNAME` — Gmail sender address.
-- `FINORA_MAIL_PASSWORD` — Gmail App Password (not your regular Gmail password).
+- `FINORA_MAIL_USERNAME` â€” Gmail sender address.
+- `FINORA_MAIL_PASSWORD` â€” Gmail App Password (not your regular Gmail password).
 
 For Gmail, enable 2-Step Verification and generate an App Password. Keep this value private. Never commit it to GitHub or place it directly in source code.
 
@@ -153,3 +153,4 @@ See [`docs/REVIEW2_CHECKLIST.md`](docs/REVIEW2_CHECKLIST.md) for the rubric chec
 ## Repository
 
 [Online Personal Finance Management Platform](https://github.com/Satyam45-code/Online-Personal-Finance-Management-Platform)
+

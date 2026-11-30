@@ -70,7 +70,7 @@ public class UserDAO {
             p.executeUpdate();
         }
     }
-
+   
     public void delete(int id) throws SQLException {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement p = c.prepareStatement("DELETE FROM users WHERE id=?")) {
