@@ -71,6 +71,18 @@ public class UserDAO {
         }
     }
    
+    public boolean updateRole(int id, String role) throws SQLException {
+        if (!"ADMIN".equals(role) && !"USER".equals(role)) {
+            throw new IllegalArgumentException("Unsupported user role.");
+        }
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement p = c.prepareStatement("UPDATE users SET role=? WHERE id=?")) {
+            p.setString(1, role);
+            p.setInt(2, id);
+            return p.executeUpdate() == 1;
+        }
+    }
+
     public void delete(int id) throws SQLException {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement p = c.prepareStatement("DELETE FROM users WHERE id=?")) {
