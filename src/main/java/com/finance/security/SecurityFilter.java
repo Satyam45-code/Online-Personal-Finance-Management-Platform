@@ -6,7 +6,7 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.Set;
-
+import com.finance.dao.UserDAO;
 import com.finance.model.User;
 
 import jakarta.servlet.Filter;
@@ -59,7 +59,16 @@ public class SecurityFilter implements Filter {
             if (user == null) {
                 resp.sendRedirect(req.getContextPath() + "/login.jsp");
                 return;
-            }
+            }try {
+    if (!new UserDAO().isUserActive(user.getId())) {
+        session.invalidate();
+        resp.sendRedirect(req.getContextPath()
+                + "/login.jsp?msg=Your+account+is+inactive");
+        return;
+    }
+} catch (java.sql.SQLException ex) {
+    throw new ServletException("Unable to verify user account status.", ex);
+}
             if ((path.startsWith("/admin") || "/admin.jsp".equals(path))
                     && !"ADMIN".equals(user.getRole())) {
                 resp.sendError(HttpServletResponse.SC_FORBIDDEN);

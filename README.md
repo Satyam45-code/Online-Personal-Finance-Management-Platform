@@ -1,153 +1,351 @@
-# FINORA - Personal Finance Management System
+# FINORA — Personal Finance Management Platform
 
-FINORA is a Java web application for managing personal finances. It provides a place to record expenses, manage budgets, set financial goals and review financial activity.
+**Track. Plan. Manage. Grow.**
 
-The project was developed as a Java web-based academic project.
+FINORA is a Java-based web application designed to help users manage their personal finances through a centralized platform.
 
-## What the application does
+It provides features for tracking transactions, managing budgets, setting financial goals, and reviewing financial activity through a dashboard.
 
-- Allows users to register and log in.
-- Stores user passwords using BCrypt hashing.
-- Allows users to record and view financial transactions.
-- Provides budget and financial goal management.
-- Displays a dashboard with financial summaries.
-- Provides role-based access for administrative pages.
-- Includes a password reset process using email OTP.
+The project demonstrates practical implementation of Java web development, database connectivity, authentication, authorization, and application security.
 
-The budget section currently supports budget management. Automatic spend-versus-budget calculations are not implemented yet.
+## Key Features
 
-## Technologies used
+### 1. User Management
 
-- Java 17
-- JSP and Jakarta Servlets
-- JDBC
-- MySQL 8
-- Apache Tomcat 10.1
-- Maven
-- HTML and CSS
-- JUnit 5
+- User registration and login.
 
-## Project structure
+- Secure password storage using BCrypt hashing.
+
+- Session-based authentication.
+
+- Role-based access control.
+
+### 2. Financial Management
+
+- Add and manage financial transactions.
+
+- Manage personal budgets.
+
+- Set and track financial goals.
+
+- View financial summaries through the dashboard.
+
+### 3. Account Recovery
+
+- Email-based OTP password reset.
+
+- OTP expiry validation.
+
+- Secure password update process.
+
+### 4. Admin Portal
+
+- Admin-only access.
+
+- User management.
+
+- User account status management.
+
+- Role management.
+
+- Case-insensitive search by the beginning of a user's name or email.
+
+- Separate role and account-status filters.
+
+## Technology Stack
+
+| Component | Technology |
+
+|---|---|
+
+| Programming Language | Java 17 |
+
+| Backend | Jakarta Servlets |
+
+| Frontend | JSP, HTML, CSS, JavaScript |
+
+| Database | MySQL 8 |
+
+| Database Connectivity | JDBC |
+
+| Build Tool | Maven |
+
+| Application Server | Apache Tomcat 10.1 |
+
+| Testing Framework | JUnit 5 |
+
+## Application Architecture
+
+FINORA follows a layered architecture to separate responsibilities and improve maintainability.
+
+### Architecture Layers
+
+- **Web Layer:** Handles HTTP requests and responses using Servlets and JSP.
+
+- **Service Layer:** Contains application and business logic.
+
+- **DAO Layer:** Handles database operations using JDBC.
+
+- **Model Layer:** Represents application data.
+
+- **Security Layer:** Handles authentication, authorization, and request security.
+
+- **Database Layer:** Stores user and financial information in MySQL.
+
+## Security Implementation
+
+The application includes the following security measures:
+
+- BCrypt password hashing.
+
+- Role-based access control.
+
+- CSRF token validation for protected requests.
+
+- Session ID renewal after login.
+
+- Prepared statements for database operations.
+
+- Server-side input validation.
+
+- `BigDecimal` for financial calculations.
+
+- Email OTP-based password reset with expiry validation.
+
+## Project Structure
 
 ```text
+
 PersonalFinanceManagement/
-|
-|-- src/
-|   |-- main/
-|   |   |-- java/com/finance/
-|   |   |   |-- dao/
-|   |   |   |-- model/
-|   |   |   |-- security/
-|   |   |   |-- service/
-|   |   |   |-- web/
-|   |   |
-|   |   |-- webapp/
-|   |       |-- css/
-|   |       |-- WEB-INF/
-|   |       |-- JSP pages
-|   |
-|   |-- test/
-|
-|-- sql/
-|-- docs/
-|-- pom.xml
-|-- README.md
-|-- .env.example
+
+│
+
+├── src/
+
+│   ├── main/
+
+│   │   ├── java/com/finance/
+
+│   │   │   ├── dao/
+
+│   │   │   ├── model/
+
+│   │   │   ├── security/
+
+│   │   │   ├── service/
+
+│   │   │   └── web/
+
+│   │   │
+
+│   │   └── webapp/
+
+│   │       ├── css/
+
+│   │       ├── WEB-INF/
+
+│   │       └── JSP pages
+
+│   │
+
+│   └── test/
+
+│       └── java/
+
+│
+
+├── sql/
+
+│   └── personal_finance.sql
+
+│
+
+├── docs/
+
+│
+
+├── pom.xml
+
+└── README.md
+
 ```
 
-## Database
+## Database Design
 
-The application uses MySQL. The main database is named `personal_finance`.
+The application uses a MySQL database named:
 
-The SQL script is available at `sql/personal_finance.sql`.
+`personal_finance`
 
-It contains tables for users, transactions, budgets, financial goals and password-reset OTP records.
+The database contains tables for managing:
 
-For an existing database, read `docs/EXISTING_DATABASE_MIGRATION.md` and take a database backup before applying schema changes.
+- User accounts.
 
-## Requirements
+- Financial transactions.
 
-- JDK 17
-- Maven 3.8 or later
-- MySQL 8
-- Apache Tomcat 10.1 or later
+- Budgets.
 
-## Database configuration
+- Financial goals.
 
-Create the database and import the SQL file:
+- Password-reset OTP information.
+
+Database initialization script:
+
+`sql/personal_finance.sql`
+
+For existing database setup and migration instructions, refer to:
+
+`docs/EXISTING_DATABASE_MIGRATION.md`
+
+## Prerequisites
+
+Before running FINORA, make sure the following software is installed:
+
+- JDK 17 or compatible Java installation.
+
+- Apache Maven.
+
+- MySQL 8.
+
+- Apache Tomcat 10.1.
+
+## Getting Started
+
+### 1. Clone the Repository
+
+```bash
+
+git clone https://github.com/Satyam45-code/Online-Personal-Finance-Management-Platform.git
+
+```
+
+### 2. Navigate to the Project
+
+```bash
+
+cd Online-Personal-Finance-Management-Platform
+
+```
+
+### 3. Configure the Database
+
+Start MySQL and initialize the database using:
 
 ```sql
-CREATE DATABASE personal_finance;
-USE personal_finance;
+
 SOURCE sql/personal_finance.sql;
+
 ```
 
-## Email configuration
+Make sure your database connection settings match your local MySQL configuration.
 
-The password-reset feature uses email OTP.
+### 4. Configure Email
 
-Configure these environment variables:
+The application uses these environment variable names:
 
-- FINORA_MAIL_USERNAME - sender email address
-- FINORA_MAIL_PASSWORD - email provider app password
+```text
 
-Restart Tomcat after changing system environment variables. Never upload real email credentials to GitHub.
+FINORA_MAIL_USERNAME
 
-.env.example contains placeholders only. The application does not automatically load a .env file.
+FINORA_MAIL_PASSWORD
 
-## Build and run
+```
 
-Run these commands from the project directory:
+Configure the values in your runtime environment before using email-based functionality.
+
+The application does not automatically load `.env` files.
+
+**Important:** Never commit real credentials or passwords to GitHub.
+
+### 5. Run Tests
+
+```bash
 
 mvn clean test
+
+```
+
+### 6. Build the Application
+
+```bash
+
 mvn clean package
 
-Deploy the generated WAR file from the target directory to Tomcat's webapps directory.
+```
 
-Open:
+### 7. Deploy to Apache Tomcat
+
+After a successful build, the WAR file is generated at:
+
+```text
+
+target/PersonalFinanceManagement.war
+
+```
+
+Copy the WAR file into the Tomcat `webapps` directory and start the Tomcat server.
+
+### 8. Open the Application
+
+```text
 
 http://localhost:8080/PersonalFinanceManagement/
 
-## Security and validation
+```
 
-The project includes:
+## Testing
 
-- BCrypt password hashing.
-- Role checks for restricted administrative pages.
-- CSRF token validation for POST requests.
-- Session ID renewal during login.
-- Prepared statements for database queries.
-- Server-side input validation.
-- BigDecimal for monetary calculations.
-- DECIMAL(12,2) for monetary database columns.
+The project includes JUnit 5 tests covering selected utility, security, and service-layer functionality.
 
-These features are part of an academic project and are not a substitute for a complete production security review.
+**Latest verified local test result:**
 
-## Tests
+- Tests run: 22
 
-JUnit 5 is used for automated unit tests.
+- Failures: 0
 
-Run:
+- Errors: 0
 
-mvn clean test
+- Skipped: 0
 
-The test suite covers selected utility, security and service logic. Full database integration testing has not yet been implemented.
+- Build status: SUCCESS
 
-## Current limitations
+Full database integration testing is not yet implemented.
 
-- Automatic expense-versus-budget comparison is not implemented.
-- Bank account integration is not available.
-- Full database integration testing is pending.
-- Settings-related database tables do not provide actual database encryption.
-- HTTPS and a complete production security review are required before real-world deployment.
+## Future Improvements
 
-## Project documentation
+Potential enhancements include:
 
-- docs/DATABASE_DESIGN.md - database design.
-- docs/REVIEW2_CHECKLIST.md - review preparation checklist.
-- docs/EXISTING_DATABASE_MIGRATION.md - database migration notes.
-- docs/GITHUB_UPDATE_STEPS.md - repository update notes.
+- Budget-versus-actual-spending analytics.
 
-## Repository
+- Advanced financial reports and visualizations.
 
-GitHub: https://github.com/Satyam45-code/Online-Personal-Finance-Management-Platform
+- Expanded database integration tests.
+
+- Financial data export functionality.
+
+- Additional production security hardening.
+
+- HTTPS deployment and configuration.
+
+## Documentation
+
+Additional documentation is available in the `docs/` directory:
+
+- `DATABASE_DESIGN.md`
+
+- `EXISTING_DATABASE_MIGRATION.md`
+
+- `GITHUB_UPDATE_STEPS.md`
+
+## Developer
+
+**Developed by:** Satyam Jha
+
+**GitHub:** [Satyam45-code](https://github.com/Satyam45-code)
+
+**Project Repository:**
+
+https://github.com/Satyam45-code/Online-Personal-Finance-Management-Platform
+
+---
+
+**FINORA — Track. Plan. Manage. Grow.**

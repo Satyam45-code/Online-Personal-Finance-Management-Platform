@@ -47,6 +47,24 @@ public class UserDAO {
         return null;
     }
 
+public User findById(int id) throws SQLException {
+    String sql = "SELECT * FROM users WHERE id=?";
+
+    try (Connection c = DatabaseConnection.getConnection();
+         PreparedStatement p = c.prepareStatement(sql)) {
+
+        p.setInt(1, id);
+
+        try (ResultSet r = p.executeQuery()) {
+            if (r.next()) {
+                return map(r);
+            }
+        }
+    }
+
+    return null;
+}
+
     public List<User> findAll() throws SQLException {
         List<User> list = new ArrayList<>();
         try (Connection c = DatabaseConnection.getConnection();
@@ -70,7 +88,7 @@ public class UserDAO {
             p.executeUpdate();
         }
     }
-   
+
     public boolean updateRole(int id, String role) throws SQLException {
         if (!"ADMIN".equals(role) && !"USER".equals(role)) {
             throw new IllegalArgumentException("Unsupported user role.");
@@ -82,6 +100,54 @@ public class UserDAO {
             return p.executeUpdate() == 1;
         }
     }
+
+public boolean isUserActive(int id) throws SQLException {
+    String sql = "SELECT status FROM users WHERE id=?";
+
+    try (Connection c = DatabaseConnection.getConnection();
+         PreparedStatement p = c.prepareStatement(sql)) {
+
+        p.setInt(1, id);
+
+        try (ResultSet r = p.executeQuery()) {
+            return r.next() && "ACTIVE".equals(r.getString("status"));
+        }
+    }
+}
+
+    public boolean updateStatus(int id, String status) throws SQLException {
+    if (!"ACTIVE".equals(status) && !"INACTIVE".equals(status)) {
+        throw new IllegalArgumentException("Invalid user status.");
+    }
+
+    String sql = "UPDATE users SET status=? WHERE id=?";
+
+    try (Connection c = DatabaseConnection.getConnection();
+         PreparedStatement p = c.prepareStatement(sql)) {
+
+        p.setString(1, status);
+        p.setInt(2, id);
+
+        return p.executeUpdate() == 1;
+    }
+}
+    public boolean updateEmail(int id, String email) throws SQLException {
+        if (email == null || email.isBlank() || email.trim().length() > 150
+            || !email.trim().matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+        throw new IllegalArgumentException("Invalid email.");
+        }
+
+        String normalizedEmail = email.trim().toLowerCase();
+
+        try (Connection c = DatabaseConnection.getConnection();
+              PreparedStatement p = c.prepareStatement(
+                 "UPDATE users SET email=? WHERE id=?")) {
+        p.setString(1, normalizedEmail);
+        p.setInt(2, id);
+        return p.executeUpdate() == 1;
+       }
+    }
+
 
     public void delete(int id) throws SQLException {
         try (Connection c = DatabaseConnection.getConnection();
