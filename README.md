@@ -19,13 +19,18 @@ The budget section currently supports budget management. Automatic spend-versus-
 ## Technologies used
 
 - Java 17
-- JSP and Jakarta Servlets
-- JDBC
+- Jakarta Servlets 6.0.0
+- JSP 3.1.1
+- HTML, CSS and JavaScript
 - MySQL 8
+- JDBC and MySQL Connector/J 9.0.0
+- JSTL 3.0.1
+- jBCrypt 0.4
+- Angus Mail 2.0.3
+- Apache Maven
 - Apache Tomcat 10.1
-- Maven
-- HTML and CSS
-- JUnit 5
+- JUnit 5.11.0
+- WAR packaging
 
 ## Project structure
 
