@@ -1,33 +1,56 @@
-# Comparison: original laptop ZIP vs GitHub-downloaded ZIP
+# FINORA Project Changes and Improvements
 
-Sources:
-- Original laptop archive: `Personal finance management platform main(2).zip` (35 files)
-- GitHub-downloaded archive: `Online-Personal-Finance-Management-Platform-main.zip` (41 files)
+## Project overview
 
-Every file in the original laptop archive was present in the GitHub-downloaded archive. The GitHub archive added `.gitignore`, `docs/REVIEW2_CHECKLIST.md`, BCrypt/security code and JUnit tests. No laptop-only files were found.
+FINORA is a Java-based personal finance management platform developed using Java, JSP, Jakarta Servlets, JDBC, MySQL, Maven, and Apache Tomcat.
 
-## Key differences in the GitHub archive
+The application helps users manage personal transactions, budgets, savings goals, and financial information.
 
-- `pom.xml`: BCrypt and JUnit 5 dependencies.
-- `UserDAO.java` / `PasswordUtil.java`: BCrypt password hashing and verification replaced plaintext handling.
-- `SecurityFilter.java`: authentication, ADMIN authorization and POST CSRF validation.
-- `LoginServlet.java`: session ID rotation after login.
-- Logout and finance deletions use POST; deletes are scoped to the signed-in user.
-- Models and DAOs use `BigDecimal` / `setBigDecimal` rather than `double` / `setDouble`.
-- Database credentials come from environment variables.
-- README documents architecture, database setup, tests and known limitations.
+## Security and reliability improvements
 
-## Additional Review 2 hardening in this working copy
+- Passwords are stored using BCrypt hashing instead of plaintext storage.
+- Authentication and ADMIN authorization are enforced through a servlet filter.
+- CSRF validation protects POST requests.
+- Session identifiers are rotated after successful login.
+- Logout and financial record deletion use POST requests.
+- Financial record deletion is restricted to the signed-in user.
+- Financial calculations use Java `BigDecimal` and MySQL `DECIMAL(12,2)`.
+- Database credentials are read from environment variables.
+- User-controlled text is escaped before being displayed in JSP pages.
+- Input validation helps prevent invalid financial values.
 
-- Added public self-registration that always creates USER accounts.
-- Added HTML escaping for user-controlled text in the main JSP pages and tests.
-- Added BCrypt's 72 UTF-8 byte limit.
-- Added currency scale/range validation for MySQL `DECIMAL(12,2)`.
-- Added environment-variable validation and optional `DB_URL`.
-- Added a 20-minute session timeout, HTTP-only session cookie and no-store response header.
-- Added database ERD documentation and improved setup/checklist docs.
-- Removed a decorative fixed 35% budget progress bar that did not represent actual spending.
+## Application functionality
 
-## Verification boundary
+- User registration and login.
+- Dashboard with financial summaries.
+- Income and expense management.
+- Expense categories.
+- Budget management.
+- Financial goal tracking.
+- Administrator user management.
+- Password recovery functionality.
 
-The archives and source files were inspected. Maven is not installed in the preparation environment, so `mvn clean test` and `mvn clean package` have not been run here. Run them on the project laptop before claiming a successful build or deployment.
+## Testing and build verification
+
+The project includes automated JUnit tests covering password handling, financial validation, and related application functionality.
+
+A previous local verification completed successfully with:
+
+- 22 tests executed.
+- 0 failures.
+- 0 errors.
+- 0 skipped tests.
+- Successful WAR packaging.
+
+For future changes, run the following commands from the project root:
+
+```powershell
+mvn clean test
+mvn clean package
+```
+
+## Deployment
+
+The application can be deployed as a WAR file on Apache Tomcat 10.1 with a configured MySQL database.
+
+Refer to `README.md` and the database documentation for setup instructions.

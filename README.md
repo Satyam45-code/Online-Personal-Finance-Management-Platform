@@ -144,7 +144,7 @@ The test suite covers selected utility, security and service logic. Full databas
 ## Project documentation
 
 - docs/DATABASE_DESIGN.md - database design.
-- docs/REVIEW2_CHECKLIST.md - review preparation checklist.
+- docs/PROJECT_COMPLETION_CHECKLIST.md - project completion checklist.
 - docs/EXISTING_DATABASE_MIGRATION.md - database migration notes.
 - docs/GITHUB_UPDATE_STEPS.md - repository update notes.
 
