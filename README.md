@@ -60,19 +60,27 @@ The project demonstrates practical implementation of Java web development, datab
 
 | Programming Language | Java 17 |
 
-| Backend | Jakarta Servlets |
+| Backend | Jakarta Servlets 6.0.0 |
 
-| Frontend | JSP, HTML, CSS, JavaScript |
+| Frontend | JSP 3.1.1, HTML, CSS, JavaScript |
 
 | Database | MySQL 8 |
 
-| Database Connectivity | JDBC |
+| Database Connectivity | JDBC, MySQL Connector/J 9.0.0 |
 
-| Build Tool | Maven |
+| JSP Tag Library | JSTL 3.0.1 |
+
+| Password Security | jBCrypt 0.4 |
+
+| Email Functionality | Angus Mail 2.0.3 |
+
+| Build Tool | Apache Maven |
 
 | Application Server | Apache Tomcat 10.1 |
 
-| Testing Framework | JUnit 5 |
+| Testing Framework | JUnit 5.11.0 |
+
+| Packaging | WAR |
 
 ## Application Architecture
 
